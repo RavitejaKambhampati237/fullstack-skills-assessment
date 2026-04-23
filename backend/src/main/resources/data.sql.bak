@@ -1,0 +1,8 @@
+INSERT INTO users (first_name, last_name, email, note, created_at, updated_at)
+VALUES ('Ava', 'Johnson', 'ava.johnson@example.com', 'Product-focused frontend engineer with strong UX instincts.', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (first_name, last_name, email, note, created_at, updated_at)
+VALUES ('Noah', 'Williams', 'noah.williams@example.com', 'Enjoys API design, clean abstractions, and backend architecture.', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO users (first_name, last_name, email, note, created_at, updated_at)
+VALUES ('Sophia', 'Brown', 'sophia.brown@example.com', 'Works across full stack with an emphasis on maintainable systems.', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

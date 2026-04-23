@@ -1,0 +1,41 @@
+<section class="panel">
+  <div class="toolbar">
+    <div>
+      <h1>User Notes Manager</h1>
+      <p>Manage users and their notes through a simple CRUD workflow.</p>
+    </div>
+    <button type="button" (click)="add.emit()">Add User</button>
+  </div>
+
+  <div *ngIf="loading" class="state">Loading users...</div>
+
+  <ng-container *ngIf="!loading">
+    <div *ngIf="users.length === 0" class="state">No users found. Create your first record.</div>
+
+    <div *ngIf="users.length > 0" class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Note</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.firstName }} {{ user.lastName }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.note || '—' }}</td>
+            <td>{{ user.updatedAt | date:'medium' }}</td>
+            <td class="actions-cell">
+              <button type="button" class="secondary" (click)="edit.emit(user)">Edit</button>
+              <button type="button" class="danger" (click)="remove.emit(user)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</section>

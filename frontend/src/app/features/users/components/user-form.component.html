@@ -1,0 +1,37 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>{{ isEditMode ? 'Edit User' : 'Add User' }}</h2>
+    <button type="button" class="ghost-btn" (click)="cancel.emit()">Clear</button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+    <label>
+      <span>First name</span>
+      <input type="text" formControlName="firstName" />
+      <small *ngIf="hasError('firstName', 'required')">First name is required.</small>
+    </label>
+
+    <label>
+      <span>Last name</span>
+      <input type="text" formControlName="lastName" />
+      <small *ngIf="hasError('lastName', 'required')">Last name is required.</small>
+    </label>
+
+    <label class="full-width">
+      <span>Email</span>
+      <input type="email" formControlName="email" />
+      <small *ngIf="hasError('email', 'required')">Email is required.</small>
+      <small *ngIf="hasError('email', 'email')">Enter a valid email address.</small>
+    </label>
+
+    <label class="full-width">
+      <span>Note</span>
+      <textarea rows="6" formControlName="note"></textarea>
+      <small *ngIf="hasError('note', 'maxlength')">Note cannot exceed 2000 characters.</small>
+    </label>
+
+    <div class="actions full-width">
+      <button type="submit" [disabled]="saving">{{ saving ? 'Saving...' : (isEditMode ? 'Update User' : 'Create User') }}</button>
+    </div>
+  </form>
+</section>

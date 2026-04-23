@@ -1,0 +1,20 @@
+<main class="page-shell">
+  <div *ngIf="errorMessage()" class="error-banner">{{ errorMessage() }}</div>
+
+  <div class="layout">
+    <app-user-table
+      [users]="users()"
+      [loading]="loading()"
+      (add)="startCreate()"
+      (edit)="startEdit($event)"
+      (remove)="deleteUser($event)">
+    </app-user-table>
+
+    <app-user-form
+      [selectedUser]="selectedUser()"
+      [saving]="saving()"
+      (save)="saveUser($event)"
+      (cancel)="clearSelection()">
+    </app-user-form>
+  </div>
+</main>
